@@ -4,6 +4,9 @@
 #
 # @param host  The container host (usually localhost)
 # @param all  When true, matches all (including stopped) containers
+# @param match_image
+#   When false, matches a container by name alone, whatever image it was
+#   created from
 #
 # Details at https://pulpproject.org/pulp-in-one-container/
 plan pulp3::in_one_container::match_container(
@@ -11,6 +14,7 @@ plan pulp3::in_one_container::match_container(
   Boolean                           $all         = false,
   String[1]                         $name        = lookup('pulp3::in_one_container::container_name')|$k| { 'pulp' },
   String[1]                         $image       = lookup('pulp3::in_one_container::container_image')|$k| { 'pulp/pulp' },
+  Boolean                           $match_image = true,
   Optional[Stdlib::Port]            $port        = undef,
   Optional[Enum['podman','docker']] $runtime     = $host.facts['pioc_runtime'],
   Optional[String[1]]               $runtime_exe = $host.facts['available_runtimes'][$runtime],
@@ -46,7 +50,7 @@ plan pulp3::in_one_container::match_container(
   )
 
   if $ls_nodes[$name] {
-    if $ls_nodes[$name]['image'] == $image {
+    if !$match_image or $ls_nodes[$name]['image'] == $image {
       if $port and !( $port in $ls_nodes[$name]['ports'] ) {
         fail_plan("Container '${name}' is in use but the port differs\n  ${ls_nodes[$name]['raw']}")
       }

@@ -55,6 +55,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Default Pulp image is now `pulp/pulp:3.28`. The `3.23` image (pulpcore
   3.23.21) failed syncs from `file://` remotes such as imported RHEL media,
   because it tried to delete the source files
+- `pulp3::in_one_container::destroy` removes the container whatever image it
+  was created from, and `pulp3::in_one_container` fails with a clear message
+  when a container of the same name exists from a different image
 
 ## [0.3.0] - 2021-08-26
 

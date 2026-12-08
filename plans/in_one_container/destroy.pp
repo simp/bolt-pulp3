@@ -1,7 +1,9 @@
 # @summary Destroy a Pulp-in-one-container and (optionally) its volumes
 # @param targets A single target to run on (the container host)
 # @param container_name Name of target Docker/podman container
-# @param container_image Target Docker/podman image
+# @param container_image
+#   Unused: the container is matched by name, whatever image it was created
+#   from. Kept so existing invocations keep working.
 # @param runtime Container runtime executable to use (`undef` = autodetect)
 # @param force
 #   When `true`, skips confirmation prompt before destroying things
@@ -23,7 +25,7 @@ plan pulp3::in_one_container::destroy (
   if run_plan( 'pulp3::in_one_container::match_container', {
       'host'        => $host,
       'name'        => $container_name,
-      'image'       => $container_image,
+      'match_image' => false,
       'all'         => true,
       'runtime_exe' => $_runtime_exe
   }) {

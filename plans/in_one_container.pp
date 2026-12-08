@@ -46,6 +46,17 @@ plan pulp3::in_one_container (
     return run_command( "${_runtime_exe} container start ${container_name}", $host )
   }
 
+  if run_plan( 'pulp3::in_one_container::match_container', {
+      'host'        => $host,
+      'name'        => $container_name,
+      'match_image' => false,
+      'all'         => true,
+  }) {
+    fail_plan(
+      "A container named '${container_name}' already exists, but was not created from image '${container_image}'. Remove it with `bolt plan run pulp3::in_one_container::destroy` or pass its image as `container_image`."
+    )
+  }
+
   out::message( "Starting new container '${container_name}' from image '${container_image}'..." )
 
   $apply_result = run_plan(

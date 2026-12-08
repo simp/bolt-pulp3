@@ -26,7 +26,7 @@ plan pulp3::in_one_container::get_log (
   unless run_plan( 'pulp3::in_one_container::match_container', {
       'host'        => $host,
       'name'        => $container_name,
-      'image'       => $container_image,
+      'match_image' => false,
       'all'         => true,
       'runtime_exe' => $_runtime_exe
   }) {
